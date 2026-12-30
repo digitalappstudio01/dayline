@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DayLine – your whole day, in one line</title>
+  <meta name="description" content="DayLine puts your tasks and calendar events on one simple timeline and finds time for the rest. For iPhone and Mac.">
+  <meta property="og:title" content="DayLine – your whole day, in one line">
+  <meta property="og:description" content="Tasks and events together on one simple timeline, for iPhone and Mac.">
+  <meta property="og:image" content="https://digitalappstudio01.github.io/dayline/icon.png">
+  <meta name="theme-color" content="#ecf0f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body class="home">
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="46" height="46">DayLine</a>
+    <nav aria-label="Site"><a href="contact/">Contact</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></nav>
+  </header>
+
+  <main>
+    <section class="day" id="day" aria-labelledby="pitch">
+      <svg class="arc" viewBox="0 0 1096 462" role="img" aria-label="A day drawn as an arc from 8 AM to 10 PM. The sun is at 11:20 AM, and meetings, lunch and dinner lie along the arc.">
+        <defs>
+          <linearGradient id="daylight">
+            <stop offset="0" stop-color="#ffc24b"/><stop offset="0.29" stop-color="#7cc4ff"/><stop offset="0.59" stop-color="#ffb647"/><stop offset="0.75" stop-color="#f27a7a"/><stop offset="0.89" stop-color="#6a5fc0"/>
+          </linearGradient>
+          <linearGradient id="sunlight" x2="0" y2="1"><stop offset="0" stop-color="#ffd057"/><stop offset="1" stop-color="#ffa41f"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0.4" stop-color="#ffa41f" stop-opacity="0.55"/><stop offset="1" stop-color="#ffa41f" stop-opacity="0"/></radialGradient>
+        </defs>
+          <path class="track" d="M33.8 428.3 A532.3 532.3 0 0 1 1062.2 428.3"/>
+          <path class="light" d="M33.8 428.3 A532.3 532.3 0 0 1 1062.2 428.3"/>
+          <path class="piece done" pathLength="840" d="M33.8 428.3 A532.3 532.3 0 0 1 1062.2 428.3" stroke="#3d97f7" style="--from: 60; --for: 30"/>
+          <path class="piece done" pathLength="840" d="M33.8 428.3 A532.3 532.3 0 0 1 1062.2 428.3" stroke="#6a6df2" style="--from: 120; --for: 60"/>
+          <path class="piece" pathLength="840" d="M33.8 428.3 A532.3 532.3 0 0 1 1062.2 428.3" stroke="#f5a21b" style="--from: 300; --for: 60"/>
+          <path class="piece" pathLength="840" d="M33.8 428.3 A532.3 532.3 0 0 1 1062.2 428.3" stroke="#1dafb4" style="--from: 420; --for: 30"/>
+          <path class="piece" pathLength="840" d="M33.8 428.3 A532.3 532.3 0 0 1 1062.2 428.3" stroke="#ee5f98" style="--from: 690; --for: 90"/>
+          <path class="piece loose" pathLength="840" d="M33.8 428.3 A532.3 532.3 0 0 1 1062.2 428.3" stroke="#ff7463" style="--from: 205; --for: 75"/>
+          <path class="piece loose second" pathLength="840" d="M33.8 428.3 A532.3 532.3 0 0 1 1062.2 428.3" stroke="#a368ee" style="--from: 370; --for: 30"/>
+          <path class="piece loose third" pathLength="840" d="M33.8 428.3 A532.3 532.3 0 0 1 1062.2 428.3" stroke="#3fb66f" style="--from: 460; --for: 45"/>
+          <text class="done" x="111" y="338" text-anchor="start">Standup</text>
+          <text class="done" x="178" y="243" text-anchor="start">Design review</text>
+          <text x="411" y="101" text-anchor="middle">Lunch</text>
+          <text x="571" y="82" text-anchor="middle">School run</text>
+          <text x="961" y="298" text-anchor="end">Dinner</text>
+          <text class="loose" x="287" y="152" text-anchor="middle">Report</text>
+          <text class="loose second" x="494" y="85" text-anchor="middle">Emails</text>
+          <text class="loose third" x="644" y="91" text-anchor="middle">Run</text>
+        <g class="sun"><circle cx="548" cy="33.8" r="54" fill="url(#glow)"/><circle cx="548" cy="33.8" r="26" fill="url(#sunlight)" stroke="#fff" stroke-width="5"/></g>
+      </svg>
+
+      <div class="pitch">
+        <h1 id="pitch">Your whole day,<br>in one line</h1>
+        <p class="lead">Tasks and events together on one simple timeline. DayLine finds time for everything else.</p>
+      </div>
+
+      <div class="try">
+        <p class="free" aria-live="polite"><b id="free">7 h 40 min</b> of free time left</p>
+        <button type="button" id="plan" hidden>Plan my day</button>
+        <ul class="chips" aria-label="Tasks without a time">
+          <li style="--tint: #ff7463"><strong>Write the report</strong> <span data-time="11:25 AM">1 h 15 min</span></li>
+          <li style="--tint: #a368ee"><strong>Reply to emails</strong> <span data-time="2:10 PM">30 min</span></li>
+          <li style="--tint: #3fb66f"><strong>Go for a run</strong> <span data-time="3:40 PM">45 min</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="hours" aria-labelledby="hours">
+      <div class="intro">
+        <h2 id="hours">One day with DayLine</h2>
+        <p>From the first look at the morning to the last check in the evening.</p>
+      </div>
+      <ol>
+        <li>
+          <time datetime="08:00">8:00 AM</time>
+          <div><h3>Start with a plan</h3><p>The morning plan shows what is coming, what was left over and what still needs a time. It takes about two minutes.</p></div>
+        </li>
+        <li>
+          <time datetime="09:00">9:00 AM</time>
+          <div><h3>Your meetings are already there</h3><p>Connect Apple Calendar, and your iCloud, Google and Outlook events sit on the same timeline as your tasks.</p></div>
+        </li>
+        <li>
+          <time datetime="11:20">11:20 AM</time>
+          <div><h3>Add a task in your own words</h3><p>Type or say “Dentist tomorrow 4pm 45 min”. DayLine fills in the day, the time and the length.</p></div>
+        </li>
+        <li>
+          <time datetime="14:10">2:10 PM</time>
+          <div><h3>Focus on one thing</h3><p>Start a timer for the task in front of you. On iPhone it stays on your Lock Screen while it runs.</p></div>
+        </li>
+        <li>
+          <time datetime="17:00">5:00 PM</time>
+          <div><h3>Keep your habits going</h3><p>One tap counts a glass of water or a walk. Your streak and the past weeks are there at a glance.</p></div>
+        </li>
+        <li>
+          <time datetime="20:30">8:30 PM</time>
+          <div><h3>Close the day</h3><p>The evening review shows what you finished and moves the rest to tomorrow.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="facts" aria-label="Good to know">
+      <div><h3>On iPhone and Mac</h3><p>With widgets on both, and in sync through your own iCloud. Needs iOS 18 or macOS 15.</p></div>
+      <div><h3>Private by design</h3><p>No account, no ads and no tracking. We can’t see your plan. Read how in the <a href="privacy/">Privacy Policy</a>.</p></div>
+      <div><h3>Free to use</h3><p>The timeline, your calendar and tasks have no limit, and there is room for 3 projects, 3 habits and 10 notes. DayLine Pro removes the limits and adds AI summaries.</p></div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span>© 2026 DayLine</span>
+    <a href="privacy/">Privacy Policy</a>
+    <a href="terms/">Terms of Use</a>
+    <a href="contact/">Contact</a>
+  </footer>
+</div>
+<script>
+  // Plan my day, as in the app: the three tasks take the first free times after 11:20, with a break around everything.
+  const day = document.getElementById("day");
+  const plan = document.getElementById("plan");
+  const times = day.querySelectorAll("[data-time]");
+  plan.hidden = false;
+  plan.addEventListener("click", () => {
+    const planned = day.classList.toggle("planned");
+    plan.textContent = planned ? "Undo" : "Plan my day";
+    document.getElementById("free").textContent = planned ? "5 h 10 min" : "7 h 40 min";
+    day.querySelector(".chips").setAttribute("aria-label", planned ? "Tasks with their new times" : "Tasks without a time");
+    for (const item of times) [item.textContent, item.dataset.time] = [item.dataset.time, item.textContent];
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+/* DayLine's own look, with colours and type taken from the app's Theme.swift. */
+
+@font-face { font-family: "Gabarito"; src: url("fonts/Gabarito.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree.ttf") format("truetype"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --sky: #ecf0f8;
+  --panel: #ffffff;
+  --ink: #171a35;
+  --ink-soft: #51587a;
+  --accent: #a65f00;
+  --line: rgba(23, 26, 53, 0.09);
+  --field-line: rgba(23, 26, 53, 0.22);
+  --track: rgba(23, 26, 53, 0.09);
+  --sun-top: #ffd057;
+  --sun-bottom: #ffa41f;
+  --on-sun: #231a05;
+  --display: "Gabarito", -apple-system, BlinkMacSystemFont, sans-serif;
+  --text: "Figtree", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky: #0d0f1f;
+    --panel: #181b31;
+    --ink: #f1f3fc;
+    --ink-soft: #a9b0ce;
+    --accent: #ffc24b;
+    --line: rgba(255, 255, 255, 0.09);
+    --field-line: rgba(255, 255, 255, 0.2);
+    --track: rgba(241, 243, 252, 0.12);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font: 17px/1.6 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+button {
+  padding: 14px 28px;
+  font: 700 17px/1 var(--text);
+  color: var(--on-sun);
+  background: linear-gradient(var(--sun-top), var(--sun-bottom));
+  border: 0;
+  border-radius: 99px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 164, 31, 0.3);
+}
+button:active { transform: scale(0.97); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Privacy Policy, Terms of Use and Contact */
+
+main {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 40px 44px 48px;
+  background: var(--panel);
+  border-radius: 30px;
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 28px; font-size: 15px; }
+
+h1 { margin: 0 0 6px; font: 800 38px/1.1 var(--display); letter-spacing: -0.01em; }
+h2 { margin: 34px 0 8px; font: 700 23px/1.25 var(--display); }
+p, li { color: var(--ink-soft); }
+strong { color: var(--ink); }
+ul { padding-left: 22px; }
+li { margin: 6px 0; }
+
+.updated { margin: 0 0 24px; font-size: 15px; }
+.lead { font-size: 19px; color: var(--ink); }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  main { margin: 0; border-radius: 0; padding: 28px 22px 36px; }
+  h1 { font-size: 32px; }
+}
+
+/* Home page */
+
+.home main { max-width: none; margin: 0; padding: 0; background: none; border-radius: 0; }
+.home .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+.home .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
+.home .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 700 23px/1 var(--display); }
+.home .brand:hover { text-decoration: none; }
+.home .brand img { width: 46px; height: 46px; }
+.home .top nav { margin: 0; gap: 6px 26px; font-size: 16px; }
+.home .top nav a { color: var(--ink-soft); }
+.home .top nav a:hover { color: var(--ink); }
+
+/* The day: the path the sun takes, with everything planned lying along it. Drawn like DayArc.swift. */
+.day { --stroke: 26; --cap: 7.8; position: relative; padding-top: 12px; text-align: center; }
+.arc { display: block; width: 100%; height: auto; overflow: visible; }
+.arc path { fill: none; stroke-width: var(--stroke); stroke-linecap: round; }
+.arc .track { stroke: var(--track); }
+.arc .light { stroke-width: calc(var(--stroke) * 0.22); stroke: url(#daylight); opacity: 0.5; }
+/* Lengths along the path are minutes, because of its pathLength. Round ends stick out, so each piece is pulled in by a cap. */
+.arc .piece {
+  stroke-dasharray: calc((var(--for) - 2 * var(--cap)) * 1px) 2000px;
+  stroke-dashoffset: calc((var(--from) + var(--cap)) * -1px);
+}
+.arc path.done { opacity: 0.4; }
+.arc text { font: 600 16px var(--text); fill: var(--ink-soft); }
+.arc .loose { opacity: 0; transition: opacity 0.35s, stroke-dasharray 0.7s cubic-bezier(0.2, 1.2, 0.4, 1); }
+.arc path.loose { stroke-dasharray: 0.1px 2000px; }
+.planned .arc .loose { opacity: 1; }
+.planned .arc path.loose { stroke-dasharray: calc((var(--for) - 2 * var(--cap)) * 1px) 2000px; }
+.planned .arc .loose.second { transition-delay: 0.14s; }
+.planned .arc .loose.third { transition-delay: 0.28s; }
+
+.sun { transform-box: view-box; transform-origin: 548px 566.1px; transform: rotate(-39.3deg); animation: rise 1.5s cubic-bezier(0.3, 0, 0.2, 1); }
+@keyframes rise { from { transform: rotate(-75deg); } }
+
+.pitch { position: absolute; inset: 176px 0 auto; }
+h1, h2, h3, .home .pitch .lead { text-wrap: balance; }
+.home h1 { margin: 0 0 14px; font: 800 clamp(44px, 6vw, 68px)/1 var(--display); letter-spacing: -0.015em; }
+.home .pitch .lead { max-width: 27em; margin: 0 auto; font-size: 19px; line-height: 1.5; color: var(--ink-soft); }
+
+.try { margin-top: -34px; position: relative; }
+.free { margin: 0 0 18px; }
+.free b { font: 700 21px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.chips li { display: flex; align-items: center; gap: 9px; margin: 0; padding: 10px 17px 10px 14px; border-radius: 99px; background: var(--panel); font-size: 16px; line-height: 1.3; }
+.chips li::before { content: ""; width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--tint); transition: background 0.35s; }
+.planned .chips li::before { background: var(--tint); }
+.chips strong { font-weight: 600; }
+.chips span { font-variant-numeric: tabular-nums; }
+
+/* One day, from morning to evening. The rail has the light of those hours. */
+.hours { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 40px 72px; padding: 128px 0 0; }
+.home h2 { margin: 0 0 14px; font: 800 clamp(32px, 3.8vw, 44px)/1.08 var(--display); letter-spacing: -0.01em; }
+.hours .intro { position: sticky; top: 48px; align-self: start; }
+.hours .intro p { max-width: 24em; margin: 0; }
+.hours ol { position: relative; margin: 0; padding: 0; list-style: none; }
+.hours ol::before {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px 104px;
+  width: 8px;
+  border-radius: 99px;
+  background: linear-gradient(#ffc24b, #7cc4ff 32%, #7cc4ff 44%, #ffb647 72%, #f27a7a 88%, #6a5fc0);
+}
+.hours li { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 0 62px; margin: 0; padding: 0 0 46px; }
+.hours li:last-child { padding-bottom: 0; }
+.hours time { padding-top: 3px; text-align: right; font-weight: 600; font-size: 15px; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.home h3 { margin: 0 0 6px; font: 700 23px/1.25 var(--display); color: var(--ink); }
+.hours li p { max-width: 34em; margin: 0; }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 56px; margin-top: 128px; padding: 48px 52px; background: var(--panel); border-radius: 34px; }
+.facts p { margin: 0; }
+
+.home .bottom { margin: 56px 0 40px; border: 0; padding: 0; }
+
+@media (max-width: 1000px) {
+  .arc text { display: none; }
+  .day { --stroke: 32; --cap: 9.7; }
+  .pitch { top: 15vw; }
+  .try { margin-top: 12px; }
+  .home h1 { font-size: clamp(38px, 6.6vw, 60px); }
+  .home .pitch .lead { font-size: 18px; max-width: 24em; }
+  .hours { grid-template-columns: 1fr; padding-top: 104px; }
+  .hours .intro { position: static; }
+  .facts { grid-template-columns: 1fr; margin-top: 104px; padding: 40px; }
+}
+
+@media (max-width: 760px) {
+  .home .wrap { padding: 0 20px; }
+  .home .top { padding: 16px 0; }
+  .home .brand { font-size: 21px; }
+  .home .brand img { width: 40px; height: 40px; }
+  .home .top nav { gap: 4px 18px; font-size: 15px; }
+  .day { --stroke: 44; --cap: 13.3; padding-top: 26px; }
+  .pitch { position: static; margin-top: -9vw; }
+  .home h1 { font-size: clamp(28px, 9.6vw, 60px); }
+  .try { margin-top: 28px; }
+  .hours { padding-top: 84px; }
+  .hours ol::before { left: 0; }
+  .hours li { grid-template-columns: 1fr; padding: 0 0 36px 30px; }
+  .hours time { text-align: left; padding: 0 0 2px; }
+  .facts { margin-top: 84px; padding: 32px 26px; border-radius: 28px; }
+}
+
+@media (max-width: 360px) {
+  .home .top { gap: 10px; }
+  .home .brand { gap: 7px; font-size: 18px; }
+  .home .brand img { width: 32px; height: 32px; }
+  .home .top nav { gap: 4px 12px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun { animation: none; }
+  .arc .loose, .chips li::before { transition: none !important; }
+}
+
+/* Contact */
+
+.contact { display: grid; gap: 6px; margin: 28px 0 0; }
+.contact label { margin-top: 14px; font-weight: 600; font-size: 15px; color: var(--ink); }
+.contact input, .contact textarea {
+  width: 100%;
+  padding: 13px 16px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--sky);
+  border: 1px solid var(--field-line);
+  border-radius: 16px;
+}
+.contact textarea { min-height: 170px; resize: vertical; }
+.contact input:focus, .contact textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.contact button { justify-self: start; margin-top: 22px; }
+
+.note { margin-top: 30px; font-size: 15px; }
+
+.popup {
+  width: min(420px, calc(100% - 40px));
+  padding: 28px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+.popup::backdrop { background: rgba(13, 15, 31, 0.5); }
+.popup h2 { margin: 0 0 8px; }
+.popup p { margin: 0; }
+.popup form { margin: 22px 0 0; }
